@@ -3,6 +3,7 @@ import { HeroSection } from '@/components/hero-section';
 import { ContentCarousel } from '@/components/content-carousel';
 import { trendingNow, continueWatching, topPicks, newReleases } from '@/app/lib/data';
 import { Recommendations } from '@/components/recommendations';
+import { Footer } from '@/components/layout/footer';
 
 export default function Home() {
   return (
@@ -18,9 +19,7 @@ export default function Home() {
         </div>
         <Recommendations />
       </main>
-      <footer className="text-center py-8 text-muted-foreground text-sm">
-        <p>&copy; {new Date().getFullYear()} CineView. All rights reserved.</p>
-      </footer>
+      <Footer />
     </>
   );
 }
