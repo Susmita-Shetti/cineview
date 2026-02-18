@@ -1,0 +1,524 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user profile in the CineView application. Authentication (including passwords) is handled by an external system for security.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's chosen display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, used for communication and possibly as a login identifier (managed by external auth).",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The user's phone number, for communication or account recovery."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user account was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the user's profile was last updated.",
+          "format": "date-time"
+        },
+        "viewingHistoryIds": {
+          "type": "array",
+          "description": "An array of IDs referencing content (Movies, Series, Episodes) the user has watched. (Relationship: User N:N Content)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "watchlistIds": {
+          "type": "array",
+          "description": "An array of IDs referencing content (Movies, Series, Episodes) the user intends to watch. (Relationship: User N:N Content)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Movie": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Movie",
+      "type": "object",
+      "description": "Represents a film available in the CineView catalog.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Movie entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the movie."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief summary or synopsis of the movie."
+        },
+        "releaseDate": {
+          "type": "string",
+          "description": "The official release date of the movie.",
+          "format": "date"
+        },
+        "director": {
+          "type": "string",
+          "description": "The director(s) of the movie. Can be a comma-separated list if multiple."
+        },
+        "cast": {
+          "type": "array",
+          "description": "A list of main actors/actresses in the movie.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "genreIds": {
+          "type": "array",
+          "description": "References to Genre entities associated with the movie. (Relationship: Movie N:N Genre)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "The running time of the movie in minutes."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "URL to the movie's poster image.",
+          "format": "uri"
+        },
+        "trailerUrl": {
+          "type": "string",
+          "description": "URL to the movie's trailer video.",
+          "format": "uri"
+        },
+        "rating": {
+          "type": "number",
+          "description": "The average rating of the movie (e.g., from 1-10)."
+        },
+        "isTrending": {
+          "type": "boolean",
+          "description": "Indicates if the movie is currently trending, for homepage display."
+        },
+        "viewerIds": {
+          "type": "array",
+          "description": "References to User entities who have watched this movie. (Relationship: Content N:N User)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "watcherIds": {
+          "type": "array",
+          "description": "References to User entities who have added this movie to their watchlist. (Relationship: Content N:N User)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "releaseDate",
+        "genreIds",
+        "durationMinutes",
+        "posterUrl"
+      ]
+    },
+    "Series": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Series",
+      "type": "object",
+      "description": "Represents a TV series or show available in the CineView catalog.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Series entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the series."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief summary or synopsis of the series."
+        },
+        "releaseDate": {
+          "type": "string",
+          "description": "The initial release date of the series.",
+          "format": "date"
+        },
+        "creator": {
+          "type": "string",
+          "description": "The creator(s) of the series."
+        },
+        "cast": {
+          "type": "array",
+          "description": "A list of main actors/actresses in the series.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "genreIds": {
+          "type": "array",
+          "description": "References to Genre entities associated with the series. (Relationship: Series N:N Genre)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "numberOfSeasons": {
+          "type": "number",
+          "description": "The total number of seasons released for the series."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "URL to the series' poster image.",
+          "format": "uri"
+        },
+        "trailerUrl": {
+          "type": "string",
+          "description": "URL to the series' trailer video.",
+          "format": "uri"
+        },
+        "rating": {
+          "type": "number",
+          "description": "The average rating of the series (e.g., from 1-10)."
+        },
+        "isTrending": {
+          "type": "boolean",
+          "description": "Indicates if the series is currently trending, for homepage display."
+        },
+        "episodeIds": {
+          "type": "array",
+          "description": "An array of IDs referencing Episode entities belonging to this series. (Relationship: Series 1:N Episode)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "viewerIds": {
+          "type": "array",
+          "description": "References to User entities who have watched this series. (Relationship: Content N:N User)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "watcherIds": {
+          "type": "array",
+          "description": "References to User entities who have added this series to their watchlist. (Relationship: Content N:N User)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "releaseDate",
+        "genreIds",
+        "numberOfSeasons",
+        "posterUrl"
+      ]
+    },
+    "Episode": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Episode",
+      "type": "object",
+      "description": "Represents an individual episode of a TV series.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Episode entity."
+        },
+        "seriesId": {
+          "type": "string",
+          "description": "Reference to the parent Series entity. (Relationship: Series 1:N Episode)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the episode."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief summary or synopsis of the episode."
+        },
+        "seasonNumber": {
+          "type": "number",
+          "description": "The season number to which this episode belongs."
+        },
+        "episodeNumber": {
+          "type": "number",
+          "description": "The sequential number of the episode within its season."
+        },
+        "releaseDate": {
+          "type": "string",
+          "description": "The original air date of the episode.",
+          "format": "date"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "The running time of the episode in minutes."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "URL to the episode's thumbnail image.",
+          "format": "uri"
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "URL to the main video content of the episode.",
+          "format": "uri"
+        },
+        "viewerIds": {
+          "type": "array",
+          "description": "References to User entities who have watched this episode. (Relationship: Content N:N User)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "watcherIds": {
+          "type": "array",
+          "description": "References to User entities who have added this episode to their watchlist. (Relationship: Content N:N User)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "seriesId",
+        "title",
+        "description",
+        "seasonNumber",
+        "episodeNumber",
+        "releaseDate",
+        "durationMinutes",
+        "videoUrl"
+      ]
+    },
+    "Genre": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Genre",
+      "type": "object",
+      "description": "Represents a category or genre for movies and series.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Genre entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the genre (e.g., 'Action', 'Comedy', 'Drama')."
+        },
+        "movieIds": {
+          "type": "array",
+          "description": "References to Movie entities belonging to this genre. (Relationship: Genre N:N Movie)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "seriesIds": {
+          "type": "array",
+          "description": "References to Series entities belonging to this genre. (Relationship: Genre N:N Series)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "Recommendation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Recommendation",
+      "type": "object",
+      "description": "Represents an AI-powered content recommendation for a specific user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Recommendation entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User for whom the recommendation is made. (Relationship: User 1:N Recommendation)"
+        },
+        "contentId": {
+          "type": "string",
+          "description": "Reference to the content (Movie, Series, or Episode) being recommended. (Relationship: Content 1:N Recommendation)"
+        },
+        "recommendationScore": {
+          "type": "number",
+          "description": "A numerical score indicating the relevance or strength of the recommendation."
+        },
+        "recommendedAt": {
+          "type": "string",
+          "description": "Timestamp when this recommendation was generated.",
+          "format": "date-time"
+        },
+        "category": {
+          "type": "string",
+          "description": "A category or explanation for the recommendation (e.g., 'Because you watched X', 'Trending for you')."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "contentId",
+        "recommendationScore",
+        "recommendedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. Each document's ID is the Firebase Authentication UID of the user. This path is private to the owning user. Includes denormalized 'viewingHistoryIds' and 'watchlistIds' arrays for user-specific content tracking, which contribute to Authorization Independence for content interactions.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user, corresponding to their Firebase Authentication UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/movies/{movieId}",
+        "definition": {
+          "entityName": "Movie",
+          "schema": {
+            "$ref": "#/backend/entities/Movie"
+          },
+          "description": "Stores information about movies. This collection is publicly readable by all users. Write access is restricted to administrators. Includes denormalized 'viewerIds' and 'watcherIds' arrays to track users who have interacted with this movie, contributing to Authorization Independence for content interactions.",
+          "params": [
+            {
+              "name": "movieId",
+              "description": "The unique ID of the movie."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/series/{seriesId}",
+        "definition": {
+          "entityName": "Series",
+          "schema": {
+            "$ref": "#/backend/entities/Series"
+          },
+          "description": "Stores information about TV series. This collection is publicly readable by all users. Write access is restricted to administrators. Includes denormalized 'viewerIds' and 'watcherIds' arrays to track users who have interacted with this series, contributing to Authorization Independence for content interactions.",
+          "params": [
+            {
+              "name": "seriesId",
+              "description": "The unique ID of the TV series."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/series/{seriesId}/episodes/{episodeId}",
+        "definition": {
+          "entityName": "Episode",
+          "schema": {
+            "$ref": "#/backend/entities/Episode"
+          },
+          "description": "Stores information about individual episodes within a TV series. This subcollection is publicly readable by all users. Write access is restricted to administrators. The 'seriesId' in the path ensures a clear hierarchical structure. Includes denormalized 'viewerIds' and 'watcherIds' arrays to track users who have interacted with this episode, contributing to Authorization Independence for content interactions.",
+          "params": [
+            {
+              "name": "seriesId",
+              "description": "The unique ID of the parent TV series."
+            },
+            {
+              "name": "episodeId",
+              "description": "The unique ID of the episode."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/genres/{genreId}",
+        "definition": {
+          "entityName": "Genre",
+          "schema": {
+            "$ref": "#/backend/entities/Genre"
+          },
+          "description": "Stores content categories (genres). This collection is publicly readable by all users. Write access is restricted to administrators. Used for organizing and filtering content.",
+          "params": [
+            {
+              "name": "genreId",
+              "description": "The unique ID of the genre."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/recommendations/{recommendationId}",
+        "definition": {
+          "entityName": "Recommendation",
+          "schema": {
+            "$ref": "#/backend/entities/Recommendation"
+          },
+          "description": "Stores AI-powered content recommendations for a specific user. This subcollection is private to the owning user, identified by the 'userId' in the path. This structure directly supports Authorization Independence as access can be granted if 'request.auth.uid == userId'.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user for whom the recommendation is made."
+            },
+            {
+              "name": "recommendationId",
+              "description": "The unique ID of the recommendation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "A collection used for Database Access Control (DBAC) to define administrative users. The existence of a document at `/roles_admin/{userId}` grants administrative privileges to that user. This approach ensures Authorization Independence for role checks, using `exists()` in security rules rather than complex document data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user who has an administrator role."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The proposed Firestore structure prioritizes security, scalability, and debuggability by strictly adhering to the core design principles and mandates. \n\n**Authorization Independence via Denormalization:**\n1.  **User Profiles and Recommendations:** User-specific data like `/users/{userId}` and `/users/{userId}/recommendations/{recommendationId}` naturally achieves authorization independence. The `userId` wildcard in the path directly corresponds to `request.auth.uid`, eliminating the need for `get()` calls to verify ownership. This ensures atomic operations and simplifies security rules to `allow read, write: if request.auth.uid == userId;`.\n2.  **Content Interaction Tracking:** For N:N relationships between users and content (viewing history, watchlists), a denormalized approach is used. Instead of relying on `get()` operations in security rules, `viewingHistoryIds` and `watchlistIds` are stored directly within the `User` document. Similarly, `viewerIds` and `watcherIds` are stored within the `Movie`, `Series`, and `Episode` documents. This design means that when a user watches a movie, both the user's `viewingHistoryIds` and the movie's `viewerIds` must be updated in a single batched write. This strategy avoids `get()` calls for authorization, allowing rules to evaluate solely based on the document being accessed and `request.auth.uid`.\n3.  **Global Roles (DBAC):** Administrator roles are managed through an existence check on a dedicated collection (`/roles_admin/{uid}`). A rule would simply check `exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid))` for write access to public content. This is an efficient and independent way to manage roles without complex document lookups.\n\n**Support for Queryable Access Patterns (QAPs):**\n1.  **Content Browsing:** Publicly accessible collections like `/movies`, `/series`, and `/genres` allow for straightforward `list` operations without requiring filtering in security rules. All documents within these collections share the same security posture (public read), satisfying the 'Structural Segregation' mandate. For example, a client can securely query `/movies` to fetch all movies, or `/series/{seriesId}/episodes` to fetch all episodes for a specific series.\n2.  **Trending Content:** The `isTrending` field on `Movie` and `Series` documents allows clients to query for trending content (e.g., `db.collection('movies').where('isTrending', '==', true)`). This query is fully supported by the security rules, as all documents in `/movies` and `/series` are public readable.\n3.  **User-Specific Lists:** User-owned subcollections like `/users/{userId}/recommendations` enable secure listing of recommendations for the authenticated user, as the `userId` in the path ensures authorization.\n\n**Structural Segregation:**\n*   User profiles and private data (`/users`, `/users/{userId}/recommendations`) are strictly separated from public content (`/movies`, `/series`, `/genres`).\n*   Administrative roles (`/roles_admin`) are distinct. This ensures that security rules for each collection are simple and unambiguous, as all documents within a given collection have the same access requirements."
+  }
+}

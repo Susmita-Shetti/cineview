@@ -1,0 +1,216 @@
+/**
+ * Core Philosophy: This ruleset enforces a dual security model. User-specific data
+ * (profiles, recommendations) is governed by a strict ownership model, where only the
+ * authenticated user can access their own data. Public-facing content data (movies,
+ * series, genres) is publicly readable by anyone but can only be created, modified, or
+ * deleted by designated administrators.
+ *
+ * Data Structure: The data is segregated into two main categories:
+ * 1. Private User Data: Nested under `/users/{userId}`, ensuring a clear and secure
+ *    boundary for each user's personal information and recommendations.
+ * 2. Public Content Data: Stored in top-level collections like `/movies`, `/series`,
+ *    and `/genres`, allowing for easy public querying and browsing.
+ *
+ * Key Security Decisions:
+ * - User Isolation: Users can only read and write their own documents within the
+ *   `/users/{userId}` data tree. Listing of users is explicitly disallowed to
+ *   protect user privacy.
+ * - Admin-Managed Content: All public content collections are read-only for regular
+ *   users. Write permissions are granted exclusively to administrators, whose roles
+ *   are determined by the existence of a document in the `/roles_admin` collection.
+ * - Client-Side Writes to Roles Denied: The `/roles_admin` collection itself is not
+ *   writable by any client-side request, ensuring that roles can only be managed
+ *   through a trusted backend environment.
+ * - Default Secure: Any path not explicitly defined is inaccessible.
+ *
+ * Denormalization for Authorization:
+ * This ruleset relies on denormalization for efficient role-based access control.
+ * Instead of embedding a role field in user documents (which would require an extra
+ * `get()` call), we use a separate `/roles_admin/{userId}` collection. An admin's
+ * permissions are checked with a fast and cost-effective `exists()` call on this path,
+ * avoiding slow lookups on other documents.
+ *
+ * Structural Segregation:
+ * The separation of private user data (`/users/{userId}`) from public content data
+ * (`/movies`, `/series`) is a core principle. This structure simplifies rule writing,
+ * enhances security, and improves query performance by ensuring that all documents
+ * within a listable collection share the same read permissions.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+
+    /**
+     * Checks if the current request is from an authenticated user.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the currently signed-in user's UID matches the provided userId.
+     * This is the foundation of the user-ownership security model.
+     * @param userId The UID of the user to check against.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * For update/delete operations, checks that a document exists AND the user is the owner.
+     * This prevents modifying or deleting non-existent data.
+     * @param userId The UID of the user to check against.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * Checks if the requesting user has administrator privileges.
+     * This is determined by the existence of a document in the /roles_admin collection
+     * that matches the user's UID. This is a highly performant check.
+     */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+
+    /**
+     * For update/delete operations, checks that a document exists AND the user is an admin.
+     * This prevents admins from modifying or deleting non-existent data.
+     */
+    function isExistingAdmin() {
+      return isAdmin() && resource != null;
+    }
+
+    // -------------------------------------------------------------------------
+    // User Profile Rules (/users)
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Controls access to a user's own profile document.
+     * @path /users/{userId}
+     * @allow (create) A new user signing up for the first time.
+     *   auth: { uid: 'user_abc' } => create /users/user_abc
+     * @deny (get) An authenticated user trying to read another user's profile.
+     *   auth: { uid: 'user_xyz' } => get /users/user_abc
+     * @principle Restricts access to a user's own data tree and enforces self-creation.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // Disallow listing of users for privacy.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Controls access to a user's private content recommendations.
+     * @path /users/{userId}/recommendations/{recommendationId}
+     * @allow (list) An authenticated user listing their own recommendations.
+     *   auth: { uid: 'user_abc' } => list /users/user_abc/recommendations
+     * @deny (get) An authenticated user trying to read another's recommendations.
+     *   auth: { uid: 'user_xyz' } => get /users/user_abc/recommendations/rec_123
+     * @principle Enforces document ownership for a user-specific subcollection.
+     */
+    match /users/{userId}/recommendations/{recommendationId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Public Content Rules (/movies, /series, /genres)
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Controls access to the public movie catalog.
+     * @path /movies/{movieId}
+     * @allow (get) Any user, signed in or not, can read movie data.
+     *   auth: null => get /movies/movie_123
+     * @deny (create) A non-admin user trying to add a new movie.
+     *   auth: { uid: 'user_abc' } => create /movies/movie_456
+     * @principle Implements a "Public Read, Admin-Only Write" access pattern.
+     */
+    match /movies/{movieId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update: if isExistingAdmin();
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Controls access to the public TV series catalog.
+     * @path /series/{seriesId}
+     * @allow (list) Any user, signed in or not, can list all series.
+     *   auth: null => list /series
+     * @deny (update) A non-admin user trying to change series details.
+     *   auth: { uid: 'user_abc' } => update /series/series_123
+     * @principle Implements a "Public Read, Admin-Only Write" access pattern.
+     */
+    match /series/{seriesId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update: if isExistingAdmin();
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Controls access to individual episodes within a series.
+     * @path /series/{seriesId}/episodes/{episodeId}
+     * @allow (get) Any user, signed in or not, can read episode data.
+     *   auth: null => get /series/series_123/episodes/ep_01
+     * @deny (delete) A non-admin user trying to delete an episode.
+     *   auth: { uid: 'user_abc' } => delete /series/series_123/episodes/ep_01
+     * @principle Implements a "Public Read, Admin-Only Write" pattern and validates relational integrity.
+     */
+    match /series/{seriesId}/episodes/{episodeId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && request.resource.data.seriesId == seriesId;
+      allow update: if isExistingAdmin() && request.resource.data.seriesId == resource.data.seriesId;
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Controls access to the public genres catalog.
+     * @path /genres/{genreId}
+     * @allow (list) Any user, signed in or not, can list all genres.
+     *   auth: null => list /genres
+     * @deny (create) A non-admin user trying to add a new genre.
+     *   auth: { uid: 'user_abc' } => create /genres/genre_123
+     * @principle Implements a "Public Read, Admin-Only Write" access pattern.
+     */
+    match /genres/{genreId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update: if isExistingAdmin();
+      allow delete: if isExistingAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // Administrative Rules (/roles_admin)
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Locks down the admin roles collection from any client-side modification.
+     * @path /roles_admin/{userId}
+     * @allow (none) No client request is ever permitted to read or write to this collection.
+     *   auth: { uid: 'admin_user' } => get /roles_admin/admin_user
+     * @deny (any) All operations are denied.
+     *   auth: { uid: 'user_abc' } => create /roles_admin/user_abc
+     * @principle Prevents privilege escalation from the client. Roles must be managed by a trusted backend server.
+     */
+    match /roles_admin/{userId} {
+      allow get: if false;
+      allow list: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
