@@ -2,104 +2,104 @@
   "placeholderImages": [
     {
       "id": "hero-1",
-      "description": "Abstract futuristic background",
-      "imageUrl": "https://placehold.co/1920x1080/1a1a1a/ffffff?text=Cosmic+Odyssey",
-      "imageHint": "sci-fi future"
+      "description": "Guardians of the Galaxy Vol. 2 Poster",
+      "imageUrl": "https://m.media-amazon.com/images/M/MV5BNWE5MGI3MDctMmU5Ni00YzI2LWEzMTQtZGIyZDA5MzQzNDBhXkEyXkFqcGc@._V1_SX300.jpg",
+      "imageHint": "superhero space"
     },
     {
       "id": "card-1",
       "description": "A lone wanderer in a desert",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Desert+Bloom",
+      "imageUrl": "https://images.unsplash.com/photo-1613109526778-27605f1f27d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkZXNlcnQlMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzcxMzQxOTEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "desert landscape"
     },
     {
       "id": "card-2",
       "description": "Cyberpunk city at night",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Cybernetic+Echoes",
+      "imageUrl": "https://images.unsplash.com/photo-1514439827219-9137a0b99245?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjeWJlcnB1bmslMjBjaXR5fGVufDB8fHx8MTc3MTQyMjIxOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cyberpunk city"
     },
     {
       "id": "card-3",
       "description": "A mysterious forest path",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Forest+of+Whispers",
+      "imageUrl": "https://images.unsplash.com/photo-1623967680551-3e4694e2c9ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb3Jlc3QlMjBwYXRofGVufDB8fHx8MTc3MTM1OTAwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "forest path"
     },
     {
       "id": "card-4",
       "description": "High-speed car chase",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=The+Final+Lap",
+      "imageUrl": "https://images.unsplash.com/photo-1701688734887-f9e0e5be31dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXIlMjBjaGFzZXxlbnwwfHx8fDE3NzEzNjIzOTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "car chase"
     },
     {
       "id": "card-5",
       "description": "A group of friends laughing",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Summer+Again",
+      "imageUrl": "https://images.unsplash.com/photo-1545580140-ab89a0426d37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmcmllbmRzJTIwbGF1Z2hpbmd8ZW58MHx8fHwxNzcxMzUyNzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "friends laughing"
     },
     {
       "id": "card-6",
       "description": "Detective examining clues",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=The+Long+Goodbye",
+      "imageUrl": "https://images.unsplash.com/photo-1758525589403-1235e5d6c300?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkZXRlY3RpdmUlMjBub2lyfGVufDB8fHx8MTc3MTMyNjAwOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "detective noir"
     },
     {
       "id": "card-7",
       "description": "Astronaut in space",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Zero+Gravity",
+      "imageUrl": "https://images.unsplash.com/photo-1712512162273-2a622d8b0c74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhc3Ryb25hdXQlMjBzcGFjZXxlbnwwfHx8fDE3NzEzNTUwMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "astronaut space"
     },
     {
       "id": "card-8",
       "description": "Fantasy castle on a mountain",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=The+Alchemist%27s+Heir",
+      "imageUrl": "https://images.unsplash.com/photo-1449452198679-05c7fd30f416?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYW50YXN5JTIwY2FzdGxlfGVufDB8fHx8MTc3MTMwODEwOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fantasy castle"
     },
     {
       "id": "card-9",
       "description": "Cozy room with fireplace",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Hearth+%26+Home",
+      "imageUrl": "https://images.unsplash.com/photo-1693382464215-2b9d3ad53086?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb3p5JTIwcm9vbXxlbnwwfHx8fDE3NzE0MjIyMTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cozy room"
     },
     {
       "id": "card-10",
       "description": "Chef preparing a gourmet meal",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Master+Chef",
+      "imageUrl": "https://images.unsplash.com/photo-1541832676-9b763b0239ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb3VybWV0JTIwZm9vZHxlbnwwfHx8fDE3NzEzOTMyODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gourmet food"
     },
     {
       "id": "card-11",
       "description": "Musician on stage",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Encore",
+      "imageUrl": "https://images.unsplash.com/photo-1583795484071-3c453e3a7c71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb25jZXJ0JTIwc3RhZ2V8ZW58MHx8fHwxNzcxMzgyNjkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "concert stage"
     },
     {
       "id": "card-12",
       "description": "Animated characters on an adventure",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Bytes+%26+Bobs",
+      "imageUrl": "https://images.unsplash.com/photo-1672328965863-bd5f381743c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbmltYXRpb24lMjBhZHZlbnR1cmV8ZW58MHx8fHwxNzcxMzgzNDAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "animation adventure"
     },
     {
       "id": "card-13",
       "description": "Exploring ancient ruins",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=The+Curator",
+      "imageUrl": "https://images.unsplash.com/photo-1580102488613-fa55ab5de62a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhbmNpZW50JTIwcnVpbnN8ZW58MHx8fHwxNzcxMzUxMzA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ancient ruins"
     },
     {
       "id": "card-14",
       "description": "Skyscrapers in a modern city",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=City+of+Glass",
+      "imageUrl": "https://images.unsplash.com/photo-1498036882173-b41c28a8ba34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBjaXR5fGVufDB8fHx8MTc3MTQyMjIxOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern city"
     },
     {
       "id": "card-15",
       "description": "A dramatic courtroom scene",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=The+Gilded+Cage",
+      "imageUrl": "https://images.unsplash.com/photo-1764592620835-85566ae87402?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb3VydHJvb20lMjBkcmFtYXxlbnwwfHx8fDE3NzE0MzE1NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "courtroom drama"
     },
     {
       "id": "card-16",
       "description": "Waves crashing on a rocky shore",
-      "imageUrl": "https://placehold.co/480x270/1a1a1a/ffffff?text=Ocean%27s+Depth",
+      "imageUrl": "https://images.unsplash.com/photo-1570077533412-664829f85aed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvY2VhbiUyMHdhdmVzfGVufDB8fHx8MTc3MTQyMTAxNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ocean waves"
     }
   ]

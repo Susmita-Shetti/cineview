@@ -24,10 +24,10 @@ export function HeroSection() {
       
       <div className="absolute bottom-[20%] left-4 md:left-8 lg:left-16 w-full max-w-xl">
         <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-primary-foreground drop-shadow-xl font-headline">
-          Cosmic Odyssey
+          Guardians of the Galaxy Vol. 2
         </h1>
         <p className="mt-4 text-sm md:text-lg text-primary-foreground/90 drop-shadow-lg max-w-prose">
-          A lone astronaut embarks on a perilous journey across the galaxy to find a new home for humanity, facing cosmic wonders and unimaginable dangers.
+          The Guardians struggle to keep together as a team while dealing with their personal family issues, notably Star-Lord's encounter with his father, the ambitious celestial being Ego.
         </p>
         <div className="mt-6 flex items-center gap-4">
           <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
