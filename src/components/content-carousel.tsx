@@ -5,12 +5,12 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import type { Content } from '@/app/lib/data';
+import type { Movie } from '@/lib/api';
 import { ContentCard } from './content-card';
 
 interface ContentCarouselProps {
   title: string;
-  contents: Content[];
+  contents: Movie[];
 }
 
 export function ContentCarousel({ title, contents }: ContentCarouselProps) {

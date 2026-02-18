@@ -1,33 +1,32 @@
 import Image from 'next/image';
 import { Play, Info } from 'lucide-react';
-
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import type { Movie } from '@/lib/api';
+import { getImageUrl } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 
-export function HeroSection() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-1');
+interface HeroSectionProps {
+  movie: Movie;
+}
 
-  if (!heroImage) return null;
-
+export function HeroSection({ movie }: HeroSectionProps) {
   return (
     <div className="relative h-[56.25vw] min-h-[400px] max-h-[90vh] w-full">
       <Image
-        src={heroImage.imageUrl}
-        alt={heroImage.description}
+        src={getImageUrl(movie.backdrop_path, 'original')}
+        alt={movie.title}
         fill
         priority
         className="object-cover"
-        data-ai-hint={heroImage.imageHint}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-background/20 to-transparent" />
       
       <div className="absolute bottom-[20%] left-4 md:left-8 lg:left-16 w-full max-w-xl">
         <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-primary-foreground drop-shadow-xl font-headline">
-          Guardians of the Galaxy Vol. 2
+          {movie.title}
         </h1>
         <p className="mt-4 text-sm md:text-lg text-primary-foreground/90 drop-shadow-lg max-w-prose">
-          The Guardians struggle to keep together as a team while dealing with their personal family issues, notably Star-Lord's encounter with his father, the ambitious celestial being Ego.
+          {movie.overview}
         </p>
         <div className="mt-6 flex items-center gap-4">
           <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
