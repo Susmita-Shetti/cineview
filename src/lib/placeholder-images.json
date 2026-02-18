@@ -1,3 +1,106 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Abstract futuristic background",
+      "imageUrl": "https://images.unsplash.com/photo-1656538536898-3f2ba91cdf5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzY2ktZmklMjBmdXR1cmV8ZW58MHx8fHwxNzcxNDIyMjE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sci-fi future"
+    },
+    {
+      "id": "card-1",
+      "description": "A lone wanderer in a desert",
+      "imageUrl": "https://images.unsplash.com/photo-1598639461728-809b292f14b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGVzZXJ0JTIwbGFuZHNjYXBlfGVufDB8fHx8MTc3MTM0MTkxMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desert landscape"
+    },
+    {
+      "id": "card-2",
+      "description": "Cyberpunk city at night",
+      "imageUrl": "https://images.unsplash.com/photo-1561344640-2453889cde5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjeWJlcnB1bmslMjBjaXR5fGVufDB8fHx8MTc3MTQyMjIxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cyberpunk city"
+    },
+    {
+      "id": "card-3",
+      "description": "A mysterious forest path",
+      "imageUrl": "https://images.unsplash.com/photo-1579551049826-7c13b6bc241c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmb3Jlc3QlMjBwYXRofGVufDB8fHx8MTc3MTM1OTAwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "forest path"
+    },
+    {
+      "id": "card-4",
+      "description": "High-speed car chase",
+      "imageUrl": "https://images.unsplash.com/photo-1750478023087-809841ce492b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FyJTIwY2hhc2V8ZW58MHx8fHwxNzcxMzYyMzkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car chase"
+    },
+    {
+      "id": "card-5",
+      "description": "A group of friends laughing",
+      "imageUrl": "https://images.unsplash.com/photo-1583606784123-7c244f00d29c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmcmllbmRzJTIwbGF1Z2hpbmd8ZW58MHx8fHwxNzcxMzUyNzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "friends laughing"
+    },
+    {
+      "id": "card-6",
+      "description": "Detective examining clues",
+      "imageUrl": "https://images.unsplash.com/photo-1544127860-1093795d30de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkZXRlY3RpdmUlMjBub2lyfGVufDB8fHx8MTc3MTMyNjAwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "detective noir"
+    },
+    {
+      "id": "card-7",
+      "description": "Astronaut in space",
+      "imageUrl": "https://images.unsplash.com/photo-1710267224307-e9a34f6a920e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhc3Ryb25hdXQlMjBzcGFjZXxlbnwwfHx8fDE3NzEzNTUwMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "astronaut space"
+    },
+    {
+      "id": "card-8",
+      "description": "Fantasy castle on a mountain",
+      "imageUrl": "https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmFudGFzeSUyMGNhc3RsZXxlbnwwfHx8fDE3NzEzMDgxMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fantasy castle"
+    },
+    {
+      "id": "card-9",
+      "description": "Cozy room with fireplace",
+      "imageUrl": "https://images.unsplash.com/photo-1718353294809-7030b5493305?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y296eSUyMHJvb218ZW58MHx8fHwxNzcxNDIyMjE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cozy room"
+    },
+    {
+      "id": "card-10",
+      "description": "Chef preparing a gourmet meal",
+      "imageUrl": "https://images.unsplash.com/photo-1675670579446-8692392f91dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxnb3VybWV0JTIwZm9vZHxlbnwwfHx8fDE3NzEzOTMyODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gourmet food"
+    },
+    {
+      "id": "card-11",
+      "description": "Musician on stage",
+      "imageUrl": "https://images.unsplash.com/photo-1567942712661-82b9b407abbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb25jZXJ0JTIwc3RhZ2V8ZW58MHx8fHwxNzcxMzgyNjkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "concert stage"
+    },
+    {
+      "id": "card-12",
+      "description": "Animated characters on an adventure",
+      "imageUrl": "https://images.unsplash.com/photo-1678895643086-ca22c349fe75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhbmltYXRpb24lMjBhZHZlbnR1cmV8ZW58MHx8fHwxNzcxMzgzNDAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "animation adventure"
+    },
+    {
+      "id": "card-13",
+      "description": "Exploring ancient ruins",
+      "imageUrl": "https://images.unsplash.com/photo-1717518214599-0b73fee48284?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhbmNpZW50JTIwcnVpbnN8ZW58MHx8fHwxNzcxMzUxMzA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ancient ruins"
+    },
+    {
+      "id": "card-14",
+      "description": "Skyscrapers in a modern city",
+      "imageUrl": "https://images.unsplash.com/photo-1724243040324-aa945e452d8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjaXR5fGVufDB8fHx8MTc3MTQyMjIxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern city"
+    },
+    {
+      "id": "card-15",
+      "description": "A dramatic courtroom scene",
+      "imageUrl": "https://images.unsplash.com/photo-1764592620951-316407a80f42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3VydHJvb20lMjBkcmFtYXxlbnwwfHx8fDE3NzEzMDcxNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "courtroom drama"
+    },
+    {
+      "id": "card-16",
+      "description": "Waves crashing on a rocky shore",
+      "imageUrl": "https://images.unsplash.com/photo-1575081151297-19c23575e91b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8b2NlYW4lMjB3YXZlc3xlbnwwfHx8fDE3NzE0MjEwMTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ocean waves"
+    }
+  ]
 }
