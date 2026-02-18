@@ -31,5 +31,5 @@ export const newReleases: Content[] = [
   { id: '14', title: 'Hearth & Home', description: 'Sometimes the greatest adventure is finding where you belong.', imageId: 'card-9' },
   { id: '15', title: 'Master Chef', description: 'The pressure is on in this high-stakes cooking competition.', imageId: 'card-10' },
   { id: '16', title: 'Encore', description: 'A faded rock star gets one last shot at glory.', imageId: 'card-11' },
-  { id: '1', title: 'Cybernetic Echoes', description: 'In a neon-drenched future, a detective hunts a rogue AI.', imageId: 'card-2' },
+  { id: '17', title: 'Ocean\'s Depth', description: 'A deep-sea documentary about the mysteries of the ocean.', imageId: 'card-16' },
 ];
