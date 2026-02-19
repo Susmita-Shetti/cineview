@@ -11,13 +11,14 @@ import { doc } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { useRouter } from 'next/navigation';
 import { FormEvent } from 'react';
-import { User } from 'firebase/auth';
-import { onAuthStateChanged } from 'firebase/auth';
+import { User, onAuthStateChanged, signOut } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
 
 export default function SignupPage() {
   const auth = useAuth();
   const firestore = useFirestore();
   const router = useRouter();
+  const { toast } = useToast();
 
   const handleSignUp = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -29,7 +30,8 @@ export default function SignupPage() {
     initiateEmailSignUp(auth, email, password);
 
     const unsubscribe = onAuthStateChanged(auth, (user: User | null) => {
-      if (user) {
+      // We only want to act on the user that was just created.
+      if (user && user.email === email) {
         const userRef = doc(firestore, 'users', user.uid);
         const now = new Date().toISOString();
         setDocumentNonBlocking(
@@ -46,8 +48,18 @@ export default function SignupPage() {
           },
           { merge: true }
         );
+        
+        // Stop listening to auth changes to prevent this from running again.
         unsubscribe();
-        router.push('/');
+
+        // Sign the user out, then redirect them to the login page.
+        signOut(auth).then(() => {
+          toast({
+            title: 'Account created!',
+            description: 'You can now log in with your credentials.',
+          });
+          router.push('/login');
+        });
       }
     });
   };
